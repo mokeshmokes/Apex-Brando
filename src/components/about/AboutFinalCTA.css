@@ -1,0 +1,56 @@
+/* About Final CTA Styles */
+
+.about-final-cta {
+    background: var(--bg-secondary);
+}
+
+.about-final-cta__card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-4xl);
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-light) 100%);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.about-final-cta__card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.about-final-cta__content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-final-cta__title {
+    font-size: clamp(var(--font-3xl), 5vw, var(--font-5xl));
+    font-weight: var(--font-extrabold);
+    color: var(--text-inverse);
+    margin-bottom: var(--space-xl);
+    line-height: 1.2;
+}
+
+.about-final-cta__description {
+    font-size: clamp(var(--font-base), 2vw, var(--font-xl));
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto var(--space-2xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-final-cta__card {
+        padding: var(--space-3xl) var(--space-lg);
+    }
+}

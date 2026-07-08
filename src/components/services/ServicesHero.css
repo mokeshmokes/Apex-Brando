@@ -1,0 +1,47 @@
+/* Services Hero Styles */
+
+.services-hero {
+    padding: var(--space-5xl) 0 var(--space-4xl);
+    background: var(--bg-primary);
+}
+
+.services-hero__content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.services-hero__label {
+    display: inline-block;
+    font-size: var(--font-sm);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    background: rgba(255, 107, 53, 0.1);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-xl);
+}
+
+.services-hero__title {
+    font-size: clamp(var(--font-4xl), 5vw, var(--font-6xl));
+    font-weight: var(--font-extrabold);
+    line-height: 1.2;
+    margin-bottom: var(--space-xl);
+    color: var(--text-primary);
+}
+
+.services-hero__description {
+    font-size: clamp(var(--font-base), 2vw, var(--font-xl));
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-2xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .services-hero {
+        padding: var(--space-4xl) 0 var(--space-3xl);
+    }
+}

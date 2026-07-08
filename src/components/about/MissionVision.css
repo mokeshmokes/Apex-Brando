@@ -1,0 +1,63 @@
+/* Mission Vision Styles */
+
+.mission-vision {
+    background: var(--bg-primary);
+}
+
+.mission-vision__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.mission-vision__card {
+    padding: var(--space-3xl);
+    background: var(--gradient-primary);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    color: var(--text-inverse);
+    transition: transform var(--transition-base);
+}
+
+.mission-vision__card:hover {
+    transform: translateY(-5px);
+}
+
+.mission-vision__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+}
+
+.mission-vision__title {
+    font-size: var(--font-3xl);
+    font-weight: var(--font-extrabold);
+    margin-bottom: var(--space-lg);
+}
+
+.mission-vision__text {
+    font-size: var(--font-lg);
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mission-vision__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+
+    .mission-vision__card {
+        padding: var(--space-2xl);
+    }
+}

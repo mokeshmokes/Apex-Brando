@@ -1,0 +1,52 @@
+/* Team Placeholder Styles */
+
+.team-placeholder {
+    background: var(--bg-primary);
+}
+
+.team-placeholder__content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: var(--space-4xl) var(--space-2xl);
+    background: var(--bg-card);
+    border: 2px dashed var(--border-medium);
+    border-radius: var(--radius-2xl);
+}
+
+.team-placeholder__icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05));
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
+}
+
+.team-placeholder__text {
+    font-size: var(--font-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+}
+
+.team-placeholder__note {
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .team-placeholder__content {
+        padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .team-placeholder__icon {
+        width: 100px;
+        height: 100px;
+    }
+}
