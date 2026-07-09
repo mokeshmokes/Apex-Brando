@@ -1,0 +1,50 @@
+.service-not-found {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4xl) 0;
+}
+
+.service-not-found__content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.service-not-found__icon {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.service-not-found__title {
+    font-size: var(--text-5xl);
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-primary);
+}
+
+.service-not-found__text {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2xl);
+}
+
+.service-not-found__ctas {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .service-not-found__title {
+        font-size: var(--text-4xl);
+    }
+
+    .service-not-found__text {
+        font-size: var(--text-base);
+    }
+}
