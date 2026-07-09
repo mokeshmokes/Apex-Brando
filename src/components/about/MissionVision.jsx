@@ -13,12 +13,23 @@ const MissionVision = () => {
         },
     };
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
+    const cardLeftVariants = {
+        hidden: { opacity: 0, x: -50, rotateY: -15 },
         visible: {
             opacity: 1,
-            y: 0,
-            transition: { duration: 0.6 },
+            x: 0,
+            rotateY: 0,
+            transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+        },
+    };
+
+    const cardRightVariants = {
+        hidden: { opacity: 0, x: 50, rotateY: 15 },
+        visible: {
+            opacity: 1,
+            x: 0,
+            rotateY: 0,
+            transition: { duration: 0.8, type: "spring", bounce: 0.4 },
         },
     };
 
@@ -32,9 +43,13 @@ const MissionVision = () => {
                     whileInView="visible"
                     viewport={{ once: true, margin: '-100px' }}
                 >
-                    <motion.div className="mission-vision__card" variants={itemVariants}>
+                    <motion.div 
+                        className="mission-vision__card" 
+                        variants={cardLeftVariants}
+                        whileHover={{ y: -15, scale: 1.02, rotateY: 5 }}
+                    >
                         <div className="mission-vision__icon">
-                            <Target size={40} />
+                            <Target size={40} strokeWidth={1.5} />
                         </div>
                         <h2 className="mission-vision__title">Our Mission</h2>
                         <p className="mission-vision__text">
@@ -44,9 +59,13 @@ const MissionVision = () => {
                         </p>
                     </motion.div>
 
-                    <motion.div className="mission-vision__card" variants={itemVariants}>
+                    <motion.div 
+                        className="mission-vision__card" 
+                        variants={cardRightVariants}
+                        whileHover={{ y: -15, scale: 1.02, rotateY: -5 }}
+                    >
                         <div className="mission-vision__icon">
-                            <Eye size={40} />
+                            <Eye size={40} strokeWidth={1.5} />
                         </div>
                         <h2 className="mission-vision__title">Our Vision</h2>
                         <p className="mission-vision__text">

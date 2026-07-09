@@ -36,17 +36,18 @@ const Philosophy = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.15,
             },
         },
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, x: -20 },
+        hidden: { opacity: 0, y: 30, scale: 0.95 },
         visible: {
             opacity: 1,
-            x: 0,
-            transition: { duration: 0.5 },
+            y: 0,
+            scale: 1,
+            transition: { type: "spring", stiffness: 100, damping: 12 },
         },
     };
 
@@ -71,9 +72,10 @@ const Philosophy = () => {
                             key={index}
                             className="philosophy__card"
                             variants={itemVariants}
+                            whileHover={{ y: -8, scale: 1.02 }}
                         >
                             <div className="philosophy__icon">
-                                <Check size={24} />
+                                <Check size={24} strokeWidth={2.5} />
                             </div>
                             <div className="philosophy__content">
                                 <h3 className="philosophy__title">{principle.title}</h3>

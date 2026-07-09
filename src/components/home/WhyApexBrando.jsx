@@ -37,17 +37,18 @@ const WhyApexBrando = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.15,
             },
         },
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, x: -30 },
+        hidden: (i) => ({ opacity: 0, x: i % 2 === 0 ? -60 : 60, scale: 0.9 }),
         visible: {
             opacity: 1,
             x: 0,
-            transition: { duration: 0.5 },
+            scale: 1,
+            transition: { type: "spring", stiffness: 100, damping: 12 },
         },
     };
 
@@ -72,7 +73,9 @@ const WhyApexBrando = () => {
                             <motion.div
                                 key={index}
                                 className="why-reason"
+                                custom={index}
                                 variants={itemVariants}
+                                whileHover={{ scale: 1.03, y: -5, boxShadow: "0 20px 40px rgba(0,0,0,0.2)" }}
                             >
                                 <div className="why-reason__icon">
                                     <Check size={24} />

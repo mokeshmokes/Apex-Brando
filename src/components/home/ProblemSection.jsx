@@ -32,17 +32,19 @@ const ProblemSection = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.15,
+                staggerChildren: 0.2,
+                delayChildren: 0.1,
             },
         },
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 40, scale: 0.8 },
         visible: {
             opacity: 1,
             y: 0,
-            transition: { duration: 0.5 },
+            scale: 1,
+            transition: { type: "spring", stiffness: 120, damping: 12 },
         },
     };
 
@@ -67,7 +69,7 @@ const ProblemSection = () => {
                             key={index}
                             className="problem-card"
                             variants={itemVariants}
-                            whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                            whileHover={{ scale: 1.05, y: -10, rotate: [-1, 1, 0], transition: { duration: 0.3 } }}
                         >
                             <div className="problem-card__icon">
                                 <problem.icon size={32} />

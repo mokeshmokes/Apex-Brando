@@ -36,17 +36,36 @@ const BlueprintSection = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.2,
+                staggerChildren: 0.4,
             },
         },
     };
 
-    const itemVariants = {
-        hidden: { opacity: 0, x: -30 },
+    const cardVariants = {
+        hidden: { opacity: 0, x: 50, scale: 0.95 },
         visible: {
             opacity: 1,
             x: 0,
-            transition: { duration: 0.6 },
+            scale: 1,
+            transition: { type: "spring", stiffness: 100, damping: 12 },
+        },
+    };
+
+    const numberVariants = {
+        hidden: { scale: 0, rotate: -45, opacity: 0 },
+        visible: {
+            scale: 1,
+            rotate: 0,
+            opacity: 1,
+            transition: { type: "spring", bounce: 0.6, duration: 0.8, delay: 0.2 },
+        },
+    };
+
+    const connectorVariants = {
+        hidden: { scaleY: 0 },
+        visible: {
+            scaleY: 1,
+            transition: { duration: 0.4, ease: "easeOut", delay: 0.4 },
         },
     };
 
@@ -70,9 +89,15 @@ const BlueprintSection = () => {
                         <motion.div
                             key={index}
                             className="blueprint-step"
-                            variants={itemVariants}
+                            variants={cardVariants}
+                            whileHover={{ scale: 1.02, x: 10, borderColor: "var(--color-primary)", boxShadow: "0 20px 40px rgba(0,0,0,0.2)" }}
                         >
-                            <div className="blueprint-step__number">{step.number}</div>
+                            <motion.div 
+                                className="blueprint-step__number"
+                                variants={numberVariants}
+                            >
+                                {step.number}
+                            </motion.div>
                             <div className="blueprint-step__content">
                                 <div className="blueprint-step__icon">
                                     <step.icon size={28} />
@@ -81,7 +106,11 @@ const BlueprintSection = () => {
                                 <p className="blueprint-step__description">{step.description}</p>
                             </div>
                             {index < blueprintSteps.length - 1 && (
-                                <div className="blueprint-step__connector"></div>
+                                <motion.div 
+                                    className="blueprint-step__connector"
+                                    variants={connectorVariants}
+                                    style={{ transformOrigin: "top" }}
+                                />
                             )}
                         </motion.div>
                     ))}
