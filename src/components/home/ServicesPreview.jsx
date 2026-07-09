@@ -9,55 +9,55 @@ import SectionTitle from '../ui/SectionTitle';
 import Button from '../ui/Button';
 import './ServicesPreview.css';
 
+// Fallback services if CMS is not configured or returns no data
+const fallbackServices = [
+    {
+        _id: '1',
+        title: 'Content Strategy & Scripting',
+        slug: 'content-strategy',
+        shortDescription: 'Strategic content planning that positions you as the authority in your industry.',
+        iconName: 'FileText',
+    },
+    {
+        _id: '2',
+        title: 'Video Production',
+        slug: 'video-production',
+        shortDescription: 'Professional shoots that capture your brand story and engage your audience.',
+        iconName: 'Video',
+    },
+    {
+        _id: '3',
+        title: 'High-Impact Editing',
+        slug: 'video-editing',
+        shortDescription: 'Compelling video edits designed to stop the scroll and drive conversions.',
+        iconName: 'Scissors',
+    },
+    {
+        _id: '4',
+        title: 'Social Media Management',
+        slug: 'social-media-management',
+        shortDescription: 'Complete account management with daily stories, posts, and engagement.',
+        iconName: 'Share2',
+    },
+    {
+        _id: '5',
+        title: 'DM Automation',
+        slug: 'dm-automation',
+        shortDescription: 'Scale conversations without losing the personal touch that builds trust.',
+        iconName: 'MessageCircle',
+    },
+    {
+        _id: '6',
+        title: 'Performance Marketing',
+        slug: 'performance-marketing',
+        shortDescription: 'Data-driven paid strategies that amplify your reach and maximize ROI.',
+        iconName: 'TrendingUp',
+    },
+];
+
 const ServicesPreview = () => {
     const [services, setServices] = useState([]);
     const [loading, setLoading] = useState(true);
-
-    // Fallback services if CMS is not configured or returns no data
-    const fallbackServices = [
-        {
-            _id: '1',
-            title: 'Content Strategy & Scripting',
-            slug: 'content-strategy',
-            shortDescription: 'Strategic content planning that positions you as the authority in your industry.',
-            iconName: 'FileText',
-        },
-        {
-            _id: '2',
-            title: 'Video Production',
-            slug: 'video-production',
-            shortDescription: 'Professional shoots that capture your brand story and engage your audience.',
-            iconName: 'Video',
-        },
-        {
-            _id: '3',
-            title: 'High-Impact Editing',
-            slug: 'video-editing',
-            shortDescription: 'Compelling video edits designed to stop the scroll and drive conversions.',
-            iconName: 'Scissors',
-        },
-        {
-            _id: '4',
-            title: 'Social Media Management',
-            slug: 'social-media-management',
-            shortDescription: 'Complete account management with daily stories, posts, and engagement.',
-            iconName: 'Share2',
-        },
-        {
-            _id: '5',
-            title: 'DM Automation',
-            slug: 'dm-automation',
-            shortDescription: 'Scale conversations without losing the personal touch that builds trust.',
-            iconName: 'MessageCircle',
-        },
-        {
-            _id: '6',
-            title: 'Performance Marketing',
-            slug: 'performance-marketing',
-            shortDescription: 'Data-driven paid strategies that amplify your reach and maximize ROI.',
-            iconName: 'TrendingUp',
-        },
-    ];
 
     useEffect(() => {
         const fetchServices = async () => {

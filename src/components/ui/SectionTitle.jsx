@@ -7,6 +7,7 @@ const SectionTitle = ({
     description,
     align = 'center',
     className = '',
+    icon: Icon,
 }) => {
     const containerVariants = {
         hidden: { opacity: 0, y: 20 },
@@ -39,6 +40,7 @@ const SectionTitle = ({
         >
             {subtitle && (
                 <motion.p className="section-title__subtitle" variants={itemVariants}>
+                    {Icon && <Icon size={20} style={{ display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} />}
                     {subtitle}
                 </motion.p>
             )}

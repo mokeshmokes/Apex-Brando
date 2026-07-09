@@ -1,0 +1,18 @@
+.service-problem {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.service-problem__content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.service-problem__text {
+    color: var(--color-text-secondary);
+}
+
+.service-problem__text p:last-child {
+    margin-bottom: 0;
+}

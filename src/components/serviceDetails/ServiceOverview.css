@@ -1,0 +1,16 @@
+.service-overview {
+    background: var(--color-background);
+}
+
+.service-overview__content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.service-overview__text {
+    color: var(--color-text-secondary);
+}
+
+.service-overview__text p:last-child {
+    margin-bottom: 0;
+}

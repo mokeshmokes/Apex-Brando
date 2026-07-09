@@ -61,6 +61,56 @@ const ServiceDetails = () => {
         }
     };
 
+    useEffect(() => {
+        const fetchService = async () => {
+            try {
+                setLoading(true);
+                setError(false);
+
+                const data = await client.fetch(serviceBySlugQuery, { slug });
+
+                if (data) {
+                    setService(data);
+
+                    // Update SEO meta tags
+                    const meta = generateServiceMeta(data);
+                    updatePageMeta(meta);
+                } else {
+                    setError(true);
+                }
+            } catch (err) {
+                console.error('Error fetching service:', err);
+                setError(true);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchService();
+
+        // Scroll to top when slug changes
+        window.scrollTo(0, 0);
+    }, [slug]);
+
+    // Loading state
+    if (loading) {
+        return (
+            <PageTransition>
+                <ServiceDetailsSkeleton />
+            </PageTransition>
+        );
+    }
+
+    // Error or not found state
+    if (error || !service) {
+        return (
+            <PageTransition>
+                <ServiceNotFound />
+            </PageTransition>
+        );
+    }
+
+    // Success state - render service details
     return (
         <PageTransition>
             <div className="service-details-wrapper">
