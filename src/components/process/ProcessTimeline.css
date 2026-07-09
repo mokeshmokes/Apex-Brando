@@ -1,0 +1,40 @@
+.process-timeline {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+}
+
+.process-timeline__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Timeline vertical line */
+.process-timeline__line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom,
+            transparent,
+            var(--color-primary),
+            var(--color-accent),
+            transparent);
+    transform: translateX(-50%);
+}
+
+.process-timeline__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4xl);
+    position: relative;
+}
+
+/* Mobile: Center line */
+@media (max-width: 768px) {
+    .process-timeline__line {
+        left: 30px;
+    }
+}

@@ -1,0 +1,88 @@
+.package-display {
+    background: var(--bg-primary);
+}
+
+.package-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.package-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.package-tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.package-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.package-price .currency {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.package-price .amount {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.package-price .period {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.minimum-commitment {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
+}
+
+.pricing-note {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .package-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .package-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .package-price .currency {
+        font-size: 1.5rem;
+    }
+
+    .package-price .amount {
+        font-size: 3rem;
+    }
+
+    .package-price .period {
+        font-size: 1.25rem;
+    }
+}

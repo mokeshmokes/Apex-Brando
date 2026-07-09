@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Home, ArrowLeft } from 'lucide-react';
+import { Home, ArrowLeft, Compass, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Button from '../components/ui/Button';
 import './NotFound.css';
@@ -35,12 +35,20 @@ const NotFound = () => {
                             Go to Homepage
                         </Button>
                         <Button
-                            onClick={() => window.history.back()}
+                            to="/services"
                             variant="outline"
-                            icon={ArrowLeft}
-                            iconPosition="left"
+                            icon={Compass}
                         >
-                            Go Back
+                            Explore Services
+                        </Button>
+                    </div>
+                    <div className="not-found__secondary">
+                        <Button
+                            to="/contact"
+                            variant="ghost"
+                            icon={Phone}
+                        >
+                            Book a Strategy Call
                         </Button>
                     </div>
                 </motion.div>

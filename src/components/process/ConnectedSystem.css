@@ -1,0 +1,93 @@
+.connected-system {
+    background: var(--color-background);
+}
+
+.connected-system__content {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.connected-system__formula {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+    margin: var(--space-3xl) 0;
+}
+
+.connected-system__element {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.connected-system__element:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.connected-system__operator {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.connected-system__equals {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.connected-system__result {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    padding: var(--space-lg) var(--space-2xl);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent-light));
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+}
+
+.connected-system__message {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 800px;
+    margin: var(--space-2xl) auto 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .connected-system__formula {
+        gap: var(--space-md);
+    }
+
+    .connected-system__element {
+        font-size: var(--text-base);
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .connected-system__operator {
+        font-size: var(--text-2xl);
+    }
+
+    .connected-system__equals {
+        font-size: var(--text-3xl);
+    }
+
+    .connected-system__result {
+        font-size: var(--text-lg);
+        padding: var(--space-md) var(--space-lg);
+    }
+
+    .connected-system__message {
+        font-size: var(--text-base);
+    }
+}

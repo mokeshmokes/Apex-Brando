@@ -1,0 +1,121 @@
+.package-fit-section {
+    background: var(--bg-secondary);
+}
+
+.fit-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.fit-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.fit-header p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.fit-card {
+    padding: 2.5rem;
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.fit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.fit-card.ideal-for {
+    border-color: var(--success, #22c55e);
+}
+
+.fit-card.ideal-for .fit-card-header {
+    color: var(--success, #22c55e);
+}
+
+.fit-card.not-ideal-for {
+    border-color: var(--error, #ef4444);
+}
+
+.fit-card.not-ideal-for .fit-card-header {
+    color: var(--error, #ef4444);
+}
+
+.fit-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.fit-card-header h3 {
+    font-size: 1.75rem;
+    color: inherit;
+}
+
+.fit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.fit-list li svg {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.ideal-for .fit-list li svg {
+    color: var(--success, #22c55e);
+}
+
+.not-ideal-for .fit-list li svg {
+    color: var(--error, #ef4444);
+}
+
+@media (max-width: 768px) {
+    .fit-header h2 {
+        font-size: 2rem;
+    }
+
+    .fit-header p {
+        font-size: 1.1rem;
+    }
+
+    .fit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fit-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .fit-card-header h3 {
+        font-size: 1.5rem;
+    }
+}

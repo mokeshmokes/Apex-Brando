@@ -1,0 +1,69 @@
+.metrics-display {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.metrics-display--default {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.metrics-display--inline {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space-md);
+}
+
+.metric-item {
+    text-align: center;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.metric-item__value {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.metric-item__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.metric-item__context {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-xs);
+}
+
+/* Inline variant for smaller metrics */
+.metrics-display--inline .metric-item {
+    padding: var(--space-md);
+}
+
+.metrics-display--inline .metric-item__value {
+    font-size: var(--text-2xl);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .metrics-display {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .metric-item__value {
+        font-size: var(--text-2xl);
+    }
+}

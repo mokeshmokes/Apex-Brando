@@ -1,12 +1,20 @@
 import PageTransition from '../components/common/PageTransition';
+import ProcessHero from '../components/process/ProcessHero';
+import ProcessIntro from '../components/process/ProcessIntro';
+import ProcessTimeline from '../components/process/ProcessTimeline';
+import ConnectedSystem from '../components/process/ConnectedSystem';
+import ResultsTransition from '../components/process/ResultsTransition';
+import ProcessCTA from '../components/process/ProcessCTA';
 
 const Process = () => {
     return (
         <PageTransition>
-            <div className="container section">
-                <h1>Our Process</h1>
-                <p>8-step growth process visualization coming soon...</p>
-            </div>
+            <ProcessHero />
+            <ProcessIntro />
+            <ProcessTimeline />
+            <ConnectedSystem />
+            <ResultsTransition />
+            <ProcessCTA />
         </PageTransition>
     );
 };

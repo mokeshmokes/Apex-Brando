@@ -1,0 +1,33 @@
+.no-limits-section {
+    background: var(--bg-secondary);
+}
+
+.no-limits-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: var(--bg-primary);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+}
+
+.no-limits-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.no-limits-text {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .no-limits-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .no-limits-content h2 {
+        font-size: 1.75rem;
+    }
+}

@@ -1,12 +1,14 @@
 import PageTransition from '../components/common/PageTransition';
+import ResultsHero from '../components/results/ResultsHero';
+import FeaturedCaseStudy from '../components/results/FeaturedCaseStudy';
+import CaseStudyGrid from '../components/results/CaseStudyGrid';
 
 const Results = () => {
     return (
         <PageTransition>
-            <div className="container section">
-                <h1>Results & Case Studies</h1>
-                <p>Client success stories and case studies from Sanity CMS coming soon...</p>
-            </div>
+            <ResultsHero />
+            <FeaturedCaseStudy />
+            <CaseStudyGrid />
         </PageTransition>
     );
 };

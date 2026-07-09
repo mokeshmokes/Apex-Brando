@@ -1,0 +1,11 @@
+# Apex Brando - Robots.txt
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Disallow admin/api routes (if any)
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://www.apexbrando.com/sitemap.xml

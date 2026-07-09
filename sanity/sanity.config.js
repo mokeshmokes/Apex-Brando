@@ -7,7 +7,7 @@ export default defineConfig({
     name: 'default',
     title: 'Apex Brando CMS',
 
-    projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your_project_id',
+    projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'cbwnf781',
     dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
     plugins: [
