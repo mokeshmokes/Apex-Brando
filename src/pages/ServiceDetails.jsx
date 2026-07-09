@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import PageTransition from '../components/common/PageTransition';
@@ -62,53 +63,9 @@ const ServiceDetails = () => {
     };
 
     useEffect(() => {
-        const fetchService = async () => {
-            try {
-                setLoading(true);
-                setError(false);
-
-                const data = await client.fetch(serviceBySlugQuery, { slug });
-
-                if (data) {
-                    setService(data);
-
-                    // Update SEO meta tags
-                    const meta = generateServiceMeta(data);
-                    updatePageMeta(meta);
-                } else {
-                    setError(true);
-                }
-            } catch (err) {
-                console.error('Error fetching service:', err);
-                setError(true);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchService();
-
         // Scroll to top when slug changes
         window.scrollTo(0, 0);
     }, [slug]);
-
-    // Loading state
-    if (loading) {
-        return (
-            <PageTransition>
-                <ServiceDetailsSkeleton />
-            </PageTransition>
-        );
-    }
-
-    // Error or not found state
-    if (error || !service) {
-        return (
-            <PageTransition>
-                <ServiceNotFound />
-            </PageTransition>
-        );
-    }
 
     // Success state - render service details
     return (
