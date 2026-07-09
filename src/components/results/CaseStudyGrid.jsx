@@ -1,35 +1,12 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Loader2 } from 'lucide-react';
-import { client } from '../../lib/sanity/client';
-import { caseStudiesQuery } from '../../lib/sanity/queries';
+import { getAllCaseStudies } from '../../data/caseStudies';
 import SectionTitle from '../ui/SectionTitle';
 import CaseStudyCard from './CaseStudyCard';
 import ResultsEmptyState from './ResultsEmptyState';
 import './CaseStudyGrid.css';
 
 const CaseStudyGrid = () => {
-    const [caseStudies, setCaseStudies] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchCaseStudies = async () => {
-            try {
-                setLoading(true);
-                setError(null);
-                const data = await client.fetch(caseStudiesQuery);
-                setCaseStudies(data || []);
-            } catch (err) {
-                console.error('Error fetching case studies:', err);
-                setError('Unable to load case studies');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchCaseStudies();
-    }, []);
+    const caseStudies = getAllCaseStudies();
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -64,7 +41,7 @@ const CaseStudyGrid = () => {
         );
     }
 
-    if (error || caseStudies.length === 0) {
+    if (caseStudies.length === 0) {
         return (
             <section className="case-study-grid section-lg" id="case-studies">
                 <div className="container">

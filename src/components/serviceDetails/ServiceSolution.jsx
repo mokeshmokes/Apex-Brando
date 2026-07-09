@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { CheckCircle } from 'lucide-react';
 import SectionTitle from '../ui/SectionTitle';
-import PortableText from '../common/PortableText';
 import './ServiceSolution.css';
 
 const ServiceSolution = ({ solution }) => {
-    if (!solution || solution.length === 0) {
+    if (!solution) {
         return null;
     }
 
@@ -21,11 +20,21 @@ const ServiceSolution = ({ solution }) => {
                 >
                     <SectionTitle
                         subtitle="The Solution"
-                        title="How Apex Brando Drives Results"
+                        title={solution.title || "How Apex Brando Drives Results"}
                         icon={CheckCircle}
                     />
                     <div className="service-solution__text">
-                        <PortableText value={solution} />
+                        {solution.description && <p>{solution.description}</p>}
+                        {solution.benefits && solution.benefits.length > 0 && (
+                            <ul className="service-solution__benefits">
+                                {solution.benefits.map((benefit, index) => (
+                                    <li key={index}>
+                                        <CheckCircle size={20} />
+                                        <span>{benefit}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 </motion.div>
             </div>

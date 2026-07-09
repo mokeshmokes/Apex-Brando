@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
     Mail,
@@ -6,31 +5,16 @@ import {
     MapPin
 } from 'lucide-react';
 import { NAV_ITEMS } from '../../utils/constants';
-import { client } from '../../lib/sanity/client';
-import { servicesQuery } from '../../lib/sanity/queries';
-import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { getAllServices } from '../../data/services';
+import { getSiteSettings } from '../../data/siteSettings';
 import './Footer.css';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
-    const [services, setServices] = useState([]);
-    const siteSettings = useSiteSettings();
+    const services = getAllServices();
+    const siteSettings = getSiteSettings();
 
     const quickLinks = NAV_ITEMS.filter(item => !item.hasDropdown);
-
-    // Fetch services for footer
-    useEffect(() => {
-        const fetchServices = async () => {
-            try {
-                const data = await client.fetch(servicesQuery);
-                setServices(data);
-            } catch (err) {
-                console.error('Failed to fetch services for footer:', err);
-            }
-        };
-
-        fetchServices();
-    }, []);
 
     // Social media icon mapping (using available Lucide icons)
     const SocialIcon = ({ platform }) => {

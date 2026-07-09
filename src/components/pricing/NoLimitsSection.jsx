@@ -1,12 +1,8 @@
 import { motion } from 'framer-motion';
-import PortableText from '../common/PortableText';
 import './NoLimitsSection.css';
 
 const NoLimitsSection = ({ noLimitsMessage }) => {
-    if (!noLimitsMessage || noLimitsMessage.length === 0) {
-        return null;
-    }
-
+    // This section is shown by default now
     return (
         <section className="no-limits-section section">
             <div className="container">
@@ -17,9 +13,9 @@ const NoLimitsSection = ({ noLimitsMessage }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <h2>Strategy-Driven Output, Not Arbitrary Quotas</h2>
+                    <h2>Unlimited Requests, Unlimited Revisions</h2>
                     <div className="no-limits-text">
-                        <PortableText value={noLimitsMessage} />
+                        <p>Submit as many design requests as you need. We work on them one at a time, delivering each within 1-2 business days. No hourly rates, no surprise invoices—just predictable monthly billing.</p>
                     </div>
                 </motion.div>
             </div>

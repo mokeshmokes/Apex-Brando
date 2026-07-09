@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { getIconComponent } from '../../lib/sanity/iconMap';
+import { getIconComponent } from '../../utils/iconMap';
 import Button from '../ui/Button';
 import './ServiceHero.css';
 

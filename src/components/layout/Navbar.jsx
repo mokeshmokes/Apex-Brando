@@ -5,40 +5,22 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from '../ui/ThemeToggle';
 import Button from '../ui/Button';
 import { NAV_ITEMS, CTA } from '../../utils/constants';
-import { client } from '../../lib/sanity/client';
-import { servicesQuery } from '../../lib/sanity/queries';
-import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { getAllServices } from '../../data/services';
+import { getSiteSettings } from '../../data/siteSettings';
 import './Navbar.css';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState(null);
-    const [services, setServices] = useState([]);
-    const [servicesLoading, setServicesLoading] = useState(true);
 
-    const { primaryCTA } = useSiteSettings();
-
-    // Fetch services for dropdown
-    useEffect(() => {
-        const fetchServices = async () => {
-            try {
-                const data = await client.fetch(servicesQuery);
-                setServices(data);
-            } catch (err) {
-                console.error('Failed to fetch services for navbar:', err);
-                // Keep services empty, will use static nav items
-            } finally {
-                setServicesLoading(false);
-            }
-        };
-
-        fetchServices();
-    }, []);
+    const services = getAllServices();
+    const siteSettings = getSiteSettings();
+    const primaryCTA = siteSettings.primaryCTA;
 
     // Build navigation items with dynamic services
     const navigationItems = NAV_ITEMS.map(item => {
-        if (item.hasDropdown && !servicesLoading && services.length > 0) {
+        if (item.hasDropdown && services.length > 0) {
             // Replace static dropdown with dynamic services
             return {
                 ...item,

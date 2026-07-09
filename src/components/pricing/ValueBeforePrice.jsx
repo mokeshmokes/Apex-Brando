@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
-import PortableText from '../common/PortableText';
 import './ValueBeforePrice.css';
 
 const ValueBeforePrice = ({ valueProposition }) => {
-    if (!valueProposition || valueProposition.length === 0) {
+    if (!valueProposition) {
         return null;
     }
 
@@ -19,7 +18,11 @@ const ValueBeforePrice = ({ valueProposition }) => {
                 >
                     <h2>Why This Investment Makes Sense</h2>
                     <div className="value-text">
-                        <PortableText value={valueProposition} />
+                        {typeof valueProposition === 'string' ? (
+                            <p>{valueProposition}</p>
+                        ) : (
+                            <p>Get unlimited design and branding services at a fraction of the cost of hiring full-time.</p>
+                        )}
                     </div>
                 </motion.div>
             </div>

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import PortableText from '../common/PortableText';
 import './PackageDisplay.css';
 
 const PackageDisplay = ({ packageData }) => {
-    const { packageName, tagline, monthlyInvestment, currency, pricingNote, minimumCommitment } = packageData;
+    if (!packageData) return null;
+
+    const { title, subtitle, monthlyPrice, priceNote } = packageData;
 
     return (
         <section className="package-display section">
@@ -16,24 +17,18 @@ const PackageDisplay = ({ packageData }) => {
                     transition={{ duration: 0.6 }}
                 >
                     <div className="package-header">
-                        <h2>{packageName}</h2>
-                        <p className="package-tagline">{tagline}</p>
+                        <h2>{title}</h2>
+                        {subtitle && <p className="package-tagline">{subtitle}</p>}
                     </div>
 
                     <div className="package-price">
-                        <span className="currency">{currency}</span>
-                        <span className="amount">{monthlyInvestment.toLocaleString()}</span>
+                        <span className="currency">$</span>
+                        <span className="amount">{monthlyPrice.toLocaleString()}</span>
                         <span className="period">/month</span>
                     </div>
 
-                    {minimumCommitment && (
-                        <p className="minimum-commitment">
-                            Minimum commitment: {minimumCommitment}
-                        </p>
-                    )}
-
-                    {pricingNote && (
-                        <p className="pricing-note">{pricingNote}</p>
+                    {priceNote && (
+                        <p className="pricing-note">{priceNote}</p>
                     )}
                 </motion.div>
             </div>

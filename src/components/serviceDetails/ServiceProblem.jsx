@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { AlertCircle } from 'lucide-react';
 import SectionTitle from '../ui/SectionTitle';
-import PortableText from '../common/PortableText';
 import './ServiceProblem.css';
 
 const ServiceProblem = ({ problem }) => {
-    if (!problem || problem.length === 0) {
+    if (!problem) {
         return null;
     }
 
@@ -21,11 +20,21 @@ const ServiceProblem = ({ problem }) => {
                 >
                     <SectionTitle
                         subtitle="The Problem"
-                        title="What's Holding Your Business Back"
+                        title={problem.title || "What's Holding Your Business Back"}
                         icon={AlertCircle}
                     />
                     <div className="service-problem__text">
-                        <PortableText value={problem} />
+                        {problem.description && <p>{problem.description}</p>}
+                        {problem.painPoints && problem.painPoints.length > 0 && (
+                            <ul className="service-problem__pain-points">
+                                {problem.painPoints.map((point, index) => (
+                                    <li key={index}>
+                                        <AlertCircle size={20} />
+                                        <span>{point}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 </motion.div>
             </div>

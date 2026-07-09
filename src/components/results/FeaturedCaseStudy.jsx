@@ -1,32 +1,13 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { client } from '../../lib/sanity/client';
-import { featuredCaseStudyQuery } from '../../lib/sanity/queries';
+import { getFeaturedCaseStudy } from '../../data/caseStudies';
 import Button from '../ui/Button';
 import MetricDisplay from './MetricDisplay';
 import './FeaturedCaseStudy.css';
 
 const FeaturedCaseStudy = () => {
-    const [featured, setFeatured] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const featured = getFeaturedCaseStudy();
 
-    useEffect(() => {
-        const fetchFeatured = async () => {
-            try {
-                setLoading(true);
-                const data = await client.fetch(featuredCaseStudyQuery);
-                setFeatured(data);
-            } catch (err) {
-                console.error('Error fetching featured case study:', err);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchFeatured();
-    }, []);
-
-    if (loading || !featured) {
+    if (!featured) {
         return null;
     }
 

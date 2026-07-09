@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion';
 import SectionTitle from '../ui/SectionTitle';
-import PortableText from '../common/PortableText';
 import './ServiceOverview.css';
 
 const ServiceOverview = ({ overview }) => {
-    if (!overview || overview.length === 0) {
+    if (!overview) {
         return null;
     }
 
@@ -18,9 +17,16 @@ const ServiceOverview = ({ overview }) => {
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.6 }}
                 >
-                    <SectionTitle subtitle="Overview" title="What This Service Delivers" />
+                    <SectionTitle subtitle="Overview" title={overview.title || "What This Service Delivers"} />
                     <div className="service-overview__text">
-                        <PortableText value={overview} />
+                        {overview.description && <p>{overview.description}</p>}
+                        {overview.keyPoints && overview.keyPoints.length > 0 && (
+                            <ul className="service-overview__key-points">
+                                {overview.keyPoints.map((point, index) => (
+                                    <li key={index}>{point}</li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 </motion.div>
             </div>

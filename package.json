@@ -10,21 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@portabletext/react": "^6.2.0",
-    "@sanity/client": "^7.23.0",
-    "@sanity/image-url": "^2.1.1",
     "@supabase/supabase-js": "^2.110.1",
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.23.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-<<<<<<< HEAD
+    "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.1",
     "resend": "^6.17.2"
-=======
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.1"
->>>>>>> c2582ab9ed9ece73c584951e5bc0eaec2ca0fdb1
   },
   "devDependencies": {
     "@types/react": "^19.2.17",

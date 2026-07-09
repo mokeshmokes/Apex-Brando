@@ -1,78 +1,45 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, AlertCircle, Loader2 } from 'lucide-react';
-import { client } from '../lib/sanity/client';
-import { caseStudyBySlugQuery } from '../lib/sanity/queries';
+import { ArrowLeft, AlertCircle } from 'lucide-react';
+import { getCaseStudyBySlug } from '../data/caseStudies';
 import { updatePageMeta } from '../utils/seo';
 import PageTransition from '../components/common/PageTransition';
-import PortableText from '../components/common/PortableText';
 import MetricDisplay from '../components/results/MetricDisplay';
 import Button from '../components/ui/Button';
 import './CaseStudyDetails.css';
 
 const CaseStudyDetails = () => {
     const { slug } = useParams();
-    const [caseStudy, setCaseStudy] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
+    const caseStudy = getCaseStudyBySlug(slug);
 
     useEffect(() => {
-        const fetchCaseStudy = async () => {
-            try {
-                setLoading(true);
-                setError(false);
-                const data = await client.fetch(caseStudyBySlugQuery, { slug });
-
-                if (data) {
-                    setCaseStudy(data);
-                    // Update SEO
-                    const title = data.seoTitle || `${data.title} | Apex Brando`;
-                    const description = data.seoDescription || data.shortDescription;
-                    updatePageMeta({ title, description });
-                } else {
-                    setError(true);
-                }
-            } catch (err) {
-                console.error('Error fetching case study:', err);
-                setError(true);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchCaseStudy();
         window.scrollTo(0, 0);
-    }, [slug]);
 
-    if (loading) {
+        if (caseStudy) {
+            const title = caseStudy.seoTitle || `${caseStudy.title} | Apex Brando`;
+            const description = caseStudy.seoDescription || caseStudy.shortDescription;
+            updatePageMeta({ title, description });
+        }
+    }, [slug, caseStudy]);
+
+    if (!caseStudy) {
         return (
             <PageTransition>
-                <div className="case-study-loading">
-                    <Loader2 size={64} className="case-study-loading__spinner" />
-                    <p>Loading case study...</p>
-                </div>
-            </PageTransition>
-        );
-    }
-
-    if (error || !caseStudy) {
-        return (
-            <PageTransition>
-                <div className="case-study-not-found">
-                    <div className="container">
-                        <div className="case-study-not-found__content">
-                            <AlertCircle size={80} />
-                            <h1>Case Study Not Found</h1>
-                            <p>The case study you're looking for doesn't exist or is no longer available.</p>
-                            <div className="case-study-not-found__ctas">
-                                <Button to="/results" variant="primary" size="large">
-                                    View All Case Studies
-                                </Button>
-                                <Button to="/services" variant="outline" size="large">
-                                    Explore Our Services
-                                </Button>
-                            </div>
+                <div className="container section" style={{ textAlign: 'center', minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ maxWidth: '500px' }}>
+                        <AlertCircle size={48} color="var(--error)" style={{ marginBottom: '1rem' }} />
+                        <h2>Case Study Not Found</h2>
+                        <p style={{ marginBottom: '2rem', color: 'var(--text-light)' }}>
+                            This case study doesn't exist or has been removed.
+                        </p>
+                        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <Button to="/results" variant="primary" size="large">
+                                View All Case Studies
+                            </Button>
+                            <Button to="/services" variant="outline" size="large">
+                                Explore Our Services
+                            </Button>
                         </div>
                     </div>
                 </div>
@@ -99,8 +66,8 @@ const CaseStudyDetails = () => {
                         <span className="case-study-hero__label">Case Study</span>
 
                         <div className="case-study-hero__meta">
-                            {caseStudy.clientName && (
-                                <span className="case-study-hero__client">{caseStudy.clientName}</span>
+                            {caseStudy.client && (
+                                <span className="case-study-hero__client">{caseStudy.client}</span>
                             )}
                             {caseStudy.industry && (
                                 <span className="case-study-hero__industry">• {caseStudy.industry}</span>
@@ -117,7 +84,7 @@ const CaseStudyDetails = () => {
                         )}
                     </motion.div>
 
-                    {caseStudy.coverImageUrl && (
+                    {caseStudy.imageUrl && (
                         <motion.div
                             className="case-study-hero__image"
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -125,8 +92,8 @@ const CaseStudyDetails = () => {
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
                             <img
-                                src={caseStudy.coverImageUrl}
-                                alt={caseStudy.coverImageAlt || caseStudy.title}
+                                src={caseStudy.imageUrl}
+                                alt={caseStudy.title}
                             />
                         </motion.div>
                     )}
@@ -134,7 +101,7 @@ const CaseStudyDetails = () => {
             </section>
 
             {/* Challenge */}
-            {caseStudy.challenge && caseStudy.challenge.length > 0 && (
+            {caseStudy.challenge && (
                 <section className="case-study-section section-lg">
                     <div className="container">
                         <motion.div
@@ -146,27 +113,7 @@ const CaseStudyDetails = () => {
                         >
                             <h2 className="case-study-section__title">The Challenge</h2>
                             <div className="case-study-section__text">
-                                <PortableText value={caseStudy.challenge} />
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-            )}
-
-            {/* Strategy */}
-            {caseStudy.strategy && caseStudy.strategy.length > 0 && (
-                <section className="case-study-section case-study-section--alt section-lg">
-                    <div className="container">
-                        <motion.div
-                            className="case-study-section__content"
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                        >
-                            <h2 className="case-study-section__title">The Strategy</h2>
-                            <div className="case-study-section__text">
-                                <PortableText value={caseStudy.strategy} />
+                                <p>{caseStudy.challenge}</p>
                             </div>
                         </motion.div>
                     </div>
@@ -174,8 +121,8 @@ const CaseStudyDetails = () => {
             )}
 
             {/* Solution */}
-            {caseStudy.solution && caseStudy.solution.length > 0 && (
-                <section className="case-study-section section-lg">
+            {caseStudy.solution && (
+                <section className="case-study-section case-study-section--alt section-lg">
                     <div className="container">
                         <motion.div
                             className="case-study-section__content"
@@ -186,21 +133,17 @@ const CaseStudyDetails = () => {
                         >
                             <h2 className="case-study-section__title">The Solution</h2>
                             <div className="case-study-section__text">
-                                <PortableText value={caseStudy.solution} />
+                                <p>{caseStudy.solution}</p>
                             </div>
 
-                            {caseStudy.servicesUsed && caseStudy.servicesUsed.length > 0 && (
+                            {caseStudy.services && caseStudy.services.length > 0 && (
                                 <div className="case-study-services">
                                     <h3>Services Used:</h3>
                                     <div className="case-study-services__list">
-                                        {caseStudy.servicesUsed.map((service) => (
-                                            <Link
-                                                key={service._id}
-                                                to={`/services/${service.slug}`}
-                                                className="case-study-services__item"
-                                            >
-                                                {service.title}
-                                            </Link>
+                                        {caseStudy.services.map((service, index) => (
+                                            <span key={index} className="case-study-services__item">
+                                                {service}
+                                            </span>
                                         ))}
                                     </div>
                                 </div>
@@ -211,7 +154,7 @@ const CaseStudyDetails = () => {
             )}
 
             {/* Results */}
-            {caseStudy.resultsSummary && caseStudy.resultsSummary.length > 0 && (
+            {caseStudy.results && (
                 <section className="case-study-results section-lg">
                     <div className="container">
                         <motion.div
@@ -223,65 +166,12 @@ const CaseStudyDetails = () => {
                         >
                             <h2 className="case-study-section__title">The Results</h2>
                             <div className="case-study-section__text">
-                                <PortableText value={caseStudy.resultsSummary} />
+                                <p>{caseStudy.results}</p>
                             </div>
 
-                            {caseStudy.beforeAfterMetrics && caseStudy.beforeAfterMetrics.length > 0 && (
-                                <div className="before-after">
-                                    {caseStudy.beforeAfterMetrics.map((metric, index) => (
-                                        <div key={index} className="before-after__item">
-                                            <div className="before-after__label">{metric.label}</div>
-                                            <div className="before-after__comparison">
-                                                <div className="before-after__value before-after__value--before">
-                                                    <span>Before</span>
-                                                    <strong>{metric.beforeValue}</strong>
-                                                </div>
-                                                <div className="before-after__arrow">→</div>
-                                                <div className="before-after__value before-after__value--after">
-                                                    <span>After</span>
-                                                    <strong>{metric.afterValue}</strong>
-                                                </div>
-                                            </div>
-                                            {metric.context && (
-                                                <div className="before-after__context">{metric.context}</div>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </motion.div>
-                    </div>
-                </section>
-            )}
-
-            {/* Testimonial */}
-            {caseStudy.testimonial && caseStudy.testimonial.quote && (
-                <section className="case-study-testimonial section-lg">
-                    <div className="container">
-                        <motion.div
-                            className="case-study-testimonial__content"
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                        >
-                            <blockquote className="case-study-testimonial__quote">
-                                "{caseStudy.testimonial.quote}"
-                            </blockquote>
-                            {(caseStudy.testimonial.personName || caseStudy.testimonial.role) && (
-                                <div className="case-study-testimonial__author">
-                                    {caseStudy.testimonial.personName && (
-                                        <div className="case-study-testimonial__name">
-                                            {caseStudy.testimonial.personName}
-                                        </div>
-                                    )}
-                                    {caseStudy.testimonial.role && (
-                                        <div className="case-study-testimonial__role">
-                                            {caseStudy.testimonial.role}
-                                            {caseStudy.testimonial.company &&
-                                                ` at ${caseStudy.testimonial.company}`}
-                                        </div>
-                                    )}
+                            {caseStudy.metrics && caseStudy.metrics.length > 0 && (
+                                <div className="case-study-results__metrics">
+                                    <MetricDisplay metrics={caseStudy.metrics} />
                                 </div>
                             )}
                         </motion.div>
@@ -299,11 +189,11 @@ const CaseStudyDetails = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2>Ready to Build Your Own Growth System?</h2>
-                        <p>Every business is different. Start with a strategy conversation focused on your goals.</p>
+                        <h2>Ready to Achieve Similar Results?</h2>
+                        <p>Let's discuss how we can help grow your business.</p>
                         <div className="case-study-cta__buttons">
                             <Button to="/contact" size="large">
-                                Book a Strategy Call
+                                Get Started
                             </Button>
                             <Button to="/services" variant="outline" size="large">
                                 Explore Our Services
