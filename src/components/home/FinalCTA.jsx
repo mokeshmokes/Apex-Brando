@@ -10,10 +10,11 @@ const FinalCTA = () => {
             <div className="container">
                 <motion.div
                     className="final-cta__card"
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
+                    initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ scale: 1.02, boxShadow: '0 25px 50px rgba(6, 182, 212, 0.2)' }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ type: "spring", stiffness: 100, damping: 15 }}
                 >
                     <div className="final-cta__content">
                         <motion.div

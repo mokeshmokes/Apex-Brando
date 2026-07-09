@@ -6,15 +6,22 @@
     left: 0;
     right: 0;
     z-index: var(--z-fixed);
-    background: var(--bg-primary);
+    background: transparent;
     transition: all var(--transition-base);
     border-bottom: 1px solid transparent;
 }
 
 .navbar--scrolled {
-    background: var(--bg-card);
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: var(--shadow-md);
-    border-bottom-color: var(--border-light);
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='light'] .navbar--scrolled {
+    background: rgba(255, 255, 255, 0.7);
+    border-bottom-color: rgba(0, 0, 0, 0.05);
 }
 
 .navbar__container {

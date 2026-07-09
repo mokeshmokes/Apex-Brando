@@ -26,18 +26,48 @@ const WhyChoose = () => {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.2,
             },
         },
     };
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
+    const cardLeftVariants = {
+        hidden: { opacity: 0, x: -50, rotateY: -15 },
         visible: {
             opacity: 1,
-            y: 0,
-            transition: { duration: 0.5 },
+            x: 0,
+            rotateY: 0,
+            transition: { duration: 0.8, type: "spring", bounce: 0.4 },
         },
+    };
+
+    const cardRightVariants = {
+        hidden: { opacity: 0, x: 50, rotateY: 15 },
+        visible: {
+            opacity: 1,
+            x: 0,
+            rotateY: 0,
+            transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+        },
+    };
+
+    const listContainerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.15,
+                delayChildren: 0.4
+            }
+        }
+    };
+
+    const listItemVariants = {
+        hidden: { opacity: 0, x: -20 },
+        visible: {
+            opacity: 1, x: 0,
+            transition: { type: "spring", stiffness: 100 }
+        }
     };
 
     return (
@@ -56,28 +86,46 @@ const WhyChoose = () => {
                     whileInView="visible"
                     viewport={{ once: true, margin: '-100px' }}
                 >
-                    <motion.div className="why-choose__column why-choose__column--traditional" variants={itemVariants}>
+                    <motion.div 
+                        className="why-choose__column why-choose__column--traditional" 
+                        variants={cardLeftVariants}
+                        whileHover={{ y: -10 }}
+                    >
                         <h3 className="why-choose__column-title">Traditional Approach</h3>
-                        <ul className="why-choose__list">
+                        <motion.ul 
+                            className="why-choose__list"
+                            variants={listContainerVariants}
+                            initial="hidden"
+                            animate="visible"
+                        >
                             {comparison.traditional.map((item, index) => (
-                                <li key={index} className="why-choose__item why-choose__item--negative">
+                                <motion.li key={index} className="why-choose__item why-choose__item--negative" variants={listItemVariants}>
                                     <X size={20} className="why-choose__icon" />
                                     <span>{item}</span>
-                                </li>
+                                </motion.li>
                             ))}
-                        </ul>
+                        </motion.ul>
                     </motion.div>
 
-                    <motion.div className="why-choose__column why-choose__column--apex" variants={itemVariants}>
+                    <motion.div 
+                        className="why-choose__column why-choose__column--apex" 
+                        variants={cardRightVariants}
+                        whileHover={{ y: -10 }}
+                    >
                         <h3 className="why-choose__column-title">Apex Brando Approach</h3>
-                        <ul className="why-choose__list">
+                        <motion.ul 
+                            className="why-choose__list"
+                            variants={listContainerVariants}
+                            initial="hidden"
+                            animate="visible"
+                        >
                             {comparison.apexBrando.map((item, index) => (
-                                <li key={index} className="why-choose__item why-choose__item--positive">
+                                <motion.li key={index} className="why-choose__item why-choose__item--positive" variants={listItemVariants}>
                                     <Check size={20} className="why-choose__icon" />
                                     <span>{item}</span>
-                                </li>
+                                </motion.li>
                             ))}
-                        </ul>
+                        </motion.ul>
                     </motion.div>
                 </motion.div>
             </div>
