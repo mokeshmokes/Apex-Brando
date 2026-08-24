@@ -1,4 +1,8 @@
-// Static services data
+/**
+ * Services Data
+ * All service offerings with complete details
+ */
+
 export const services = [
     {
         _id: 'service-1',

@@ -1,4 +1,8 @@
-// Static case studies data
+/**
+ * Case Studies Data
+ * Client success stories and results
+ */
+
 export const caseStudies = [
     {
         _id: 'case-study-1',

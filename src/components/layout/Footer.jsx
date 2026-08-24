@@ -1,25 +1,17 @@
 import { Link } from 'react-router-dom';
-import {
-    Mail,
-    Phone,
-    MapPin
-} from 'lucide-react';
-import { NAV_ITEMS } from '../../utils/constants';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { resolveLinkUrl, isInternalLink } from '../../utils/linkResolver';
 import { getAllServices } from '../../data/services';
-import { getSiteSettings } from '../../data/siteSettings';
 import './Footer.css';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
+    const settings = useSiteSettings();
     const services = getAllServices();
-    const siteSettings = getSiteSettings();
 
-    const quickLinks = NAV_ITEMS.filter(item => !item.hasDropdown);
-
-    // Social media icon mapping (using available Lucide icons)
+    // Social media icon mapping (generic placeholder icons)
     const SocialIcon = ({ platform }) => {
-        // Using generic icons since specific social icons aren't in lucide-react
-        // In production, consider using react-icons or custom SVGs
         return (
             <svg
                 width="20"
@@ -45,70 +37,27 @@ const Footer = () => {
                         {/* Brand Column */}
                         <div className="footer__col footer__col--brand">
                             <Link to="/" className="footer__logo">
-                                <span className="footer__logo-text">{siteSettings.siteName}</span>
+                                <span className="footer__logo-text">{settings.siteName}</span>
                             </Link>
                             <p className="footer__tagline">
-                                {siteSettings.tagline}
+                                {settings.footerDescription || settings.shortDescription || 'Elevate Your Brand. Dominate Your Market.'}
                             </p>
 
                             {/* Social Links - only show if at least one exists */}
-                            {siteSettings.hasSocialLinks && (
+                            {settings.hasSocialLinks && (
                                 <div className="footer__social">
-                                    {siteSettings.social.instagram && (
+                                    {settings.socialLinks.map((social, index) => (
                                         <a
-                                            href={siteSettings.social.instagram}
+                                            key={index}
+                                            href={social.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="footer__social-link"
-                                            aria-label="Instagram"
+                                            aria-label={social.label || social.platform}
                                         >
-                                            <SocialIcon platform="instagram" />
+                                            <SocialIcon platform={social.platform} />
                                         </a>
-                                    )}
-                                    {siteSettings.social.facebook && (
-                                        <a
-                                            href={siteSettings.social.facebook}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="footer__social-link"
-                                            aria-label="Facebook"
-                                        >
-                                            <SocialIcon platform="facebook" />
-                                        </a>
-                                    )}
-                                    {siteSettings.social.linkedin && (
-                                        <a
-                                            href={siteSettings.social.linkedin}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="footer__social-link"
-                                            aria-label="LinkedIn"
-                                        >
-                                            <SocialIcon platform="linkedin" />
-                                        </a>
-                                    )}
-                                    {siteSettings.social.twitter && (
-                                        <a
-                                            href={siteSettings.social.twitter}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="footer__social-link"
-                                            aria-label="Twitter"
-                                        >
-                                            <SocialIcon platform="twitter" />
-                                        </a>
-                                    )}
-                                    {siteSettings.social.youtube && (
-                                        <a
-                                            href={siteSettings.social.youtube}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="footer__social-link"
-                                            aria-label="YouTube"
-                                        >
-                                            <SocialIcon platform="youtube" />
-                                        </a>
-                                    )}
+                                    ))}
                                 </div>
                             )}
                         </div>
@@ -116,15 +65,39 @@ const Footer = () => {
                         {/* Quick Links Column */}
                         <div className="footer__col">
                             <h4 className="footer__title">Quick Links</h4>
-                            <ul className="footer__links">
-                                {quickLinks.map((item) => (
-                                    <li key={item.path}>
-                                        <Link to={item.path} className="footer__link">
-                                            {item.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
+                            {settings.footerLinks && settings.footerLinks.length > 0 ? (
+                                <ul className="footer__links">
+                                    {settings.footerLinks.map((item, index) => {
+                                        const linkUrl = resolveLinkUrl(item.link);
+
+                                        return isInternalLink(item.link) ? (
+                                            <li key={index}>
+                                                <Link to={linkUrl} className="footer__link">
+                                                    {item.label}
+                                                </Link>
+                                            </li>
+                                        ) : (
+                                            <li key={index}>
+                                                <a
+                                                    href={linkUrl}
+                                                    className="footer__link"
+                                                    target={item.link.openInNewTab ? '_blank' : undefined}
+                                                    rel={item.link.openInNewTab ? 'noopener noreferrer' : undefined}
+                                                >
+                                                    {item.label}
+                                                </a>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            ) : (
+                                <ul className="footer__links">
+                                    <li><Link to="/" className="footer__link">Home</Link></li>
+                                    <li><Link to="/about" className="footer__link">About</Link></li>
+                                    <li><Link to="/services" className="footer__link">Services</Link></li>
+                                    <li><Link to="/contact" className="footer__link">Contact</Link></li>
+                                </ul>
+                            )}
                         </div>
 
                         {/* Services Column */}
@@ -154,28 +127,28 @@ const Footer = () => {
                         {/* Contact Column */}
                         <div className="footer__col">
                             <h4 className="footer__title">Get In Touch</h4>
-                            {siteSettings.hasContactInfo ? (
+                            {settings.hasContactInfo ? (
                                 <ul className="footer__contact">
-                                    {siteSettings.email && (
+                                    {settings.email && (
                                         <li className="footer__contact-item">
                                             <Mail size={18} />
-                                            <a href={`mailto:${siteSettings.email}`} className="footer__link">
-                                                {siteSettings.email}
+                                            <a href={`mailto:${settings.email}`} className="footer__link">
+                                                {settings.email}
                                             </a>
                                         </li>
                                     )}
-                                    {siteSettings.phone && (
+                                    {settings.phone && (
                                         <li className="footer__contact-item">
                                             <Phone size={18} />
-                                            <a href={`tel:${siteSettings.phone}`} className="footer__link">
-                                                {siteSettings.phone}
+                                            <a href={`tel:${settings.phone}`} className="footer__link">
+                                                {settings.phone}
                                             </a>
                                         </li>
                                     )}
-                                    {siteSettings.address && (
+                                    {settings.address && (
                                         <li className="footer__contact-item">
                                             <MapPin size={18} />
-                                            <span className="footer__text">{siteSettings.address}</span>
+                                            <span className="footer__text">{settings.address}</span>
                                         </li>
                                     )}
                                 </ul>
@@ -198,7 +171,7 @@ const Footer = () => {
                 <div className="container">
                     <div className="footer__bottom-content">
                         <p className="footer__copyright">
-                            © {currentYear} {siteSettings.siteName}. All rights reserved.
+                            © {currentYear} {settings.siteName}. {settings.copyrightText}
                         </p>
                     </div>
                 </div>

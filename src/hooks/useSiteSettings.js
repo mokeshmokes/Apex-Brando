@@ -1,39 +1,80 @@
-import { getSiteSettings } from '../data/siteSettings';
-
 /**
- * Hook to get site settings from static data
- * Returns consistent site configuration
+ * useSiteSettings Hook
+ * Returns static site configuration
  */
-export const useSiteSettings = () => {
-    const settings = getSiteSettings();
 
-    // Return structured settings
-    return {
-        loading: false,
-        error: null,
-        siteName: settings.siteName,
-        tagline: settings.tagline,
-        primaryCTA: settings.primaryCTA,
-        email: settings.contact.email,
-        phone: settings.contact.phone,
-        whatsapp: settings.contact.whatsapp,
-        address: settings.contact.address,
-        social: {
-            instagram: settings.social.instagram,
-            facebook: settings.social.facebook,
-            linkedin: settings.social.linkedin,
-            twitter: settings.social.twitter,
-            youtube: settings.social.youtube,
+import { siteConfig, mainNavigation } from '../data';
+
+export const useSiteSettings = () => {
+    // Transform navigation to match expected format
+    const navigation = mainNavigation.map(item => ({
+        label: item.label,
+        link: {
+            type: item.type,
+            href: item.href,
+            openInNewTab: false
         },
-        // Helper to check if any contact info exists
-        hasContactInfo: !!(settings.contact.email || settings.contact.phone || settings.contact.address),
-        // Helper to check if any social links exist
-        hasSocialLinks: !!(
-            settings.social.instagram ||
-            settings.social.facebook ||
-            settings.social.linkedin ||
-            settings.social.twitter ||
-            settings.social.youtube
-        ),
+        active: item.active !== false
+    }));
+
+    // Transform social links to match expected format
+    const socialLinks = siteConfig.social
+        .filter(social => social.active)
+        .map(social => ({
+            platform: social.platform,
+            label: social.label,
+            url: social.url,
+            active: social.active
+        }));
+
+    // Assemble settings object
+    const settings = {
+        siteName: siteConfig.siteName,
+        tagline: siteConfig.tagline,
+        shortDescription: siteConfig.shortDescription,
+        logo: siteConfig.logo,
+        favicon: siteConfig.favicon,
+
+        // Navigation
+        navigation,
+
+        // Contact Information
+        email: siteConfig.contact.email,
+        phone: siteConfig.contact.phone,
+        whatsapp: siteConfig.contact.whatsapp,
+        address: siteConfig.contact.address,
+        workingHours: siteConfig.contact.workingHours,
+        hasContactInfo: true,
+
+        // Social Links
+        socialLinks,
+        hasSocialLinks: socialLinks.length > 0,
+
+        // Global CTA
+        globalCTA: {
+            text: siteConfig.primaryCTA.text,
+            link: {
+                type: siteConfig.primaryCTA.type,
+                href: siteConfig.primaryCTA.href
+            }
+        },
+
+        // Footer
+        footerDescription: siteConfig.footer.description,
+        copyrightText: siteConfig.footer.copyright,
+        footerLinks: siteConfig.footer.links.map(link => ({
+            label: link.label,
+            link: {
+                type: 'internal',
+                href: link.href
+            },
+            active: link.active
+        })),
+
+        // SEO
+        siteTitle: siteConfig.seo.defaultTitle,
+        metaDescription: siteConfig.seo.defaultDescription
     };
+
+    return settings;
 };

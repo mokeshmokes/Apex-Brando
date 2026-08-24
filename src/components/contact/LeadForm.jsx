@@ -5,7 +5,6 @@ import FormField from './FormField';
 import FormSuccess from './FormSuccess';
 import FormError from './FormError';
 import { validateField, validateForm, normalizeFormData } from '../../utils/contactValidation';
-import { submitContactForm } from '../../services/contactService';
 import { REVENUE_RANGES, CONTACT_METHODS, HONEYPOT_FIELD_NAME, SUBMISSION_COOLDOWN } from '../../utils/contactConstants';
 import './LeadForm.css';
 
@@ -122,7 +121,12 @@ const LeadForm = () => {
         setSubmitError(null);
 
         try {
-            await submitContactForm(normalizedData);
+            // Simulate API call for static site
+            // In production, this would connect to a form service like Formspree, Getform, etc.
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Log form data (for development)
+            console.log('Form submitted:', normalizedData);
 
             // Success
             setSubmitSuccess(true);

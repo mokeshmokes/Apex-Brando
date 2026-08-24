@@ -1,4 +1,7 @@
-// Static pricing package data
+/**
+ * Pricing Packages Data
+ */
+
 export const pricingPackage = {
     _id: 'package-1',
     title: 'Monthly Unlimited Design & Branding',
