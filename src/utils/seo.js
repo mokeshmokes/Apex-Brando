@@ -1,70 +1,79 @@
-// SEO utilities for dynamic meta tags
+// SEO utilities for dynamic meta tags and structured data
+import { siteConfig } from '../data/site';
 
 /**
  * Update page meta tags for SEO
  * @param {Object} options - SEO options
  * @param {string} options.title - Page title
  * @param {string} options.description - Meta description
- * @param {string} options.ogTitle - Open Graph title (defaults to title)
- * @param {string} options.ogDescription - Open Graph description (defaults to description)
- * @param {string} options.ogImage - Open Graph image URL
- * @param {string} options.ogType - Open Graph type (default: 'website')
- * @param {string} options.twitterCard - Twitter card type (default: 'summary_large_image')
- * @param {string} options.canonical - Canonical URL
+ * @param {string} [options.keywords] - Comma-separated keywords or array
+ * @param {string} [options.ogTitle] - Open Graph title (defaults to title)
+ * @param {string} [options.ogDescription] - Open Graph description (defaults to description)
+ * @param {string} [options.ogImage] - Open Graph image URL
+ * @param {string} [options.ogType] - Open Graph type (default: 'website')
+ * @param {string} [options.twitterCard] - Twitter card type (default: 'summary_large_image')
+ * @param {string} [options.canonical] - Canonical URL
+ * @param {string} [options.robots] - Robots directive (default: 'index, follow')
+ * @param {Object} [options.schema] - Optional JSON-LD structured data object
  */
 export const updatePageMeta = ({
     title,
     description,
+    keywords,
     ogTitle,
     ogDescription,
     ogImage,
     ogType = 'website',
     twitterCard = 'summary_large_image',
     canonical,
-}) => {
-    // Update document title
-    if (title) {
-        document.title = title;
-    }
+    robots = 'index, follow',
+    schema,
+} = {}) => {
+    const fullTitle = title
+        ? (title.includes('Apex Brando') ? title : `${title} | Apex Brando`)
+        : siteConfig.seo?.defaultTitle || 'Apex Brando | Social Media Growth & Brand Strategy';
 
-    // Update or create meta description
-    if (description) {
-        updateMetaTag('name', 'description', description);
+    const fullDescription = description || siteConfig.seo?.defaultDescription || 'Strategic social media growth and brand development agency.';
+    const defaultImage = siteConfig.seo?.defaultOgImage || '/assets/module5/card1.jpg';
+    const finalOgImage = ogImage
+        ? (ogImage.startsWith('http') ? ogImage : `https://www.apexbrando.com${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
+        : `https://www.apexbrando.com${defaultImage}`;
+
+    // Update document title
+    document.title = fullTitle;
+
+    // Primary Meta tags
+    updateMetaTag('name', 'title', fullTitle);
+    updateMetaTag('name', 'description', fullDescription);
+    updateMetaTag('name', 'robots', robots);
+
+    if (keywords) {
+        const kwString = Array.isArray(keywords) ? keywords.join(', ') : keywords;
+        updateMetaTag('name', 'keywords', kwString);
     }
 
     // Open Graph tags
-    if (title || ogTitle) {
-        updateMetaTag('property', 'og:title', ogTitle || title);
-    }
-    if (description || ogDescription) {
-        updateMetaTag('property', 'og:description', ogDescription || description);
-    }
-    if (ogImage) {
-        updateMetaTag('property', 'og:image', ogImage);
-    }
-    if (ogType) {
-        updateMetaTag('property', 'og:type', ogType);
-    }
-    // Always set og:url to current URL
-    updateMetaTag('property', 'og:url', window.location.href);
+    updateMetaTag('property', 'og:title', ogTitle || fullTitle);
+    updateMetaTag('property', 'og:description', ogDescription || fullDescription);
+    updateMetaTag('property', 'og:image', finalOgImage);
+    updateMetaTag('property', 'og:type', ogType);
+    updateMetaTag('property', 'og:url', canonical || window.location.href);
+    updateMetaTag('property', 'og:site_name', 'Apex Brando');
 
     // Twitter Card tags
-    if (twitterCard) {
-        updateMetaTag('name', 'twitter:card', twitterCard);
-    }
-    if (title || ogTitle) {
-        updateMetaTag('name', 'twitter:title', ogTitle || title);
-    }
-    if (description || ogDescription) {
-        updateMetaTag('name', 'twitter:description', ogDescription || description);
-    }
-    if (ogImage) {
-        updateMetaTag('name', 'twitter:image', ogImage);
-    }
+    updateMetaTag('name', 'twitter:card', twitterCard);
+    updateMetaTag('name', 'twitter:title', ogTitle || fullTitle);
+    updateMetaTag('name', 'twitter:description', ogDescription || fullDescription);
+    updateMetaTag('name', 'twitter:image', finalOgImage);
+    updateMetaTag('name', 'twitter:site', siteConfig.seo?.twitterHandle || '@apexbrando');
 
-    // Canonical URL
-    if (canonical) {
-        updateCanonicalLink(canonical);
+    // Canonical link
+    const finalCanonical = canonical || window.location.origin + window.location.pathname;
+    updateCanonicalLink(finalCanonical);
+
+    // Dynamic JSON-LD Schema
+    if (schema) {
+        updateJsonLd(schema);
     }
 };
 
@@ -72,6 +81,7 @@ export const updatePageMeta = ({
  * Helper function to update or create a meta tag
  */
 const updateMetaTag = (attributeName, attributeValue, content) => {
+    if (!content) return;
     let metaTag = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
 
     if (!metaTag) {
@@ -96,6 +106,23 @@ const updateCanonicalLink = (href) => {
     }
 
     linkTag.setAttribute('href', href);
+};
+
+/**
+ * Helper function to update dynamic JSON-LD schema
+ */
+const updateJsonLd = (schemaData) => {
+    const scriptId = 'dynamic-json-ld';
+    let script = document.getElementById(scriptId);
+
+    if (!script) {
+        script = document.createElement('script');
+        script.id = scriptId;
+        script.type = 'application/ld+json';
+        document.head.appendChild(script);
+    }
+
+    script.textContent = JSON.stringify(schemaData);
 };
 
 /**
@@ -137,7 +164,7 @@ export const generateCaseStudyMeta = (caseStudy) => {
         ogDescription: description,
         ogImage: caseStudy?.coverImageUrl || null,
         ogType: 'article',
-        canonical: `https://www.apexbrando.com/results/${caseStudy?.slug || ''}`,
+        canonical: `https://www.apexbrando.com/case-studies/${caseStudy?.slug || ''}`,
     };
 };
 
@@ -165,10 +192,11 @@ export const generatePackageMeta = (packageData) => {
  * Default SEO configuration
  */
 export const defaultSEO = {
-    title: 'Apex Brando | 10X Revenue Through Social Media Marketing',
+    title: 'Apex Brando | Social Media Growth & Brand Strategy Agency',
     description:
-        'Premium social media marketing agency focused on scaling businesses through strategic content, video production, and performance marketing. The 10X Revenue Blueprint.',
-    ogImage: 'https://www.apexbrando.com/og-image.jpg', // Add this image to public folder
+        'Apex Brando is a premium growth agency helping ambitious brands scale revenue and dominate their market through strategic social media marketing, content creation, and performance marketing.',
+    ogImage: 'https://www.apexbrando.com/assets/module5/card1.jpg',
     ogType: 'website',
     twitterCard: 'summary_large_image',
 };
+

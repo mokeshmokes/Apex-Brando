@@ -2,11 +2,19 @@ import { Link } from 'react-router-dom';
 import { Home, ArrowLeft, Compass, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Button from '../components/ui/Button';
+import SEO from '../components/common/SEO';
+import PageTransition from '../components/common/PageTransition';
 import './NotFound.css';
 
 const NotFound = () => {
     return (
-        <div className="not-found">
+        <PageTransition>
+            <SEO
+                title="404 - Page Not Found | Apex Brando"
+                description="The page you are looking for does not exist or has been moved."
+                robots="noindex, follow"
+            />
+            <div className="not-found">
             <div className="container">
                 <motion.div
                     className="not-found__content"
@@ -53,7 +61,8 @@ const NotFound = () => {
                     </div>
                 </motion.div>
             </div>
-        </div>
+            </div>
+        </PageTransition>
     );
 };
 

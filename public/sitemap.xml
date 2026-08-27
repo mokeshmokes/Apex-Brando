@@ -4,95 +4,139 @@
   <!-- Main Pages -->
   <url>
     <loc>https://www.apexbrando.com/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/about</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/process</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://www.apexbrando.com/results</loc>
-    <lastmod>2026-07-09</lastmod>
+    <loc>https://www.apexbrando.com/case-studies</loc>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/pricing</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.apexbrando.com/blog</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/contact</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <!-- Service Pages -->
-  <!-- Note: Add dynamic service URLs after CMS is populated -->
   <url>
     <loc>https://www.apexbrando.com/services/content-strategy</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services/video-production</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services/video-editing</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services/social-media-management</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services/dm-automation</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
     <loc>https://www.apexbrando.com/services/performance-marketing</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Case Study Pages -->
+  <url>
+    <loc>https://www.apexbrando.com/case-studies/ecommerce-brand-growth</loc>
+    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
+  <url>
+    <loc>https://www.apexbrando.com/case-studies/b2b-lead-generation</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://www.apexbrando.com/blog/10-social-media-mistakes</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.apexbrando.com/blog/content-that-converts</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.apexbrando.com/blog/building-standout-brand-2024</loc>
+    <lastmod>2026-08-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
 </urlset>
+

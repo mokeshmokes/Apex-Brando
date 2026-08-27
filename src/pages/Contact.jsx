@@ -9,7 +9,9 @@ const Contact = () => {
     useEffect(() => {
         updatePageMeta({
             title: 'Contact Us - Book a Strategy Call | Apex Brando',
-            description: 'Ready to build a system that scales your business? Tell us about your marketing challenges and growth goals. Book your strategy call today.',
+            description: 'Ready to build a system that scales your business? Tell us about your marketing challenges and growth goals. Book your 1-on-1 strategy call today.',
+            canonical: 'https://www.apexbrando.com/contact',
+            keywords: ['contact Apex Brando', 'book strategy call', 'hire social media agency', 'marketing consultation'],
         });
     }, []);
 

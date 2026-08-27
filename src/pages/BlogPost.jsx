@@ -1,29 +1,56 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
 import { getBlogPostBySlug, getFeaturedBlogPosts } from '../data';
+import SEO from '../components/common/SEO';
+import PageTransition from '../components/common/PageTransition';
 
 const BlogPost = () => {
     const { slug } = useParams();
     const post = getBlogPostBySlug(slug);
     const relatedPosts = getFeaturedBlogPosts(3);
 
-    useEffect(() => {
-        if (post) {
-            document.title = post.seo.title;
-            const metaDescription = document.querySelector('meta[name="description"]');
-            if (metaDescription) {
-                metaDescription.setAttribute('content', post.seo.description);
-            }
-        }
-    }, [post]);
-
     if (!post) {
         return <Navigate to="/blog" replace />;
     }
 
+    const articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt || post.seo?.description,
+        image: post.featuredImage ? [post.featuredImage] : [],
+        datePublished: post.publishedDate,
+        author: {
+            '@type': 'Person',
+            name: post.author?.name || 'Apex Brando Team',
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: 'Apex Brando',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://www.apexbrando.com/favicon.svg',
+            },
+        },
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://www.apexbrando.com/blog/${post.slug}`,
+        },
+    };
+
+
     return (
-        <article className="blog-post-page">
-            <header className="post-header">
+        <PageTransition>
+            <SEO
+                title={post.seo?.title || `${post.title} | Apex Brando Blog`}
+                description={post.seo?.description || post.excerpt}
+                ogImage={post.featuredImage}
+                ogType="article"
+                canonical={`https://www.apexbrando.com/blog/${post.slug}`}
+                keywords={post.tags}
+                schema={articleSchema}
+            />
+            <article className="blog-post-page">
+                <header className="post-header">
                 <div className="container">
                     <Link to="/blog" className="back-link">← Back to Blog</Link>
                     <div className="post-meta">
@@ -84,7 +111,8 @@ const BlogPost = () => {
                     </div>
                 </section>
             )}
-        </article>
+            </article>
+        </PageTransition>
     );
 };
 

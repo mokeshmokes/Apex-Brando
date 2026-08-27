@@ -47,6 +47,8 @@ const VideoEmbedCard = ({ card }) => {
     // Clean YouTube embed parameters:
     // - autoplay=1: start immediately
     // - mute=1: allow browser autoplay
+    // - loop=1: repeat indefinitely
+    // - playlist=${videoId}: required by YouTube Embed API for single video looping
     // - controls=0: hide player controls bar
     // - playsinline=1: keep inline playback
     // - rel=0: no external video recommendations
@@ -54,8 +56,7 @@ const VideoEmbedCard = ({ card }) => {
     // - modestbranding=1: minimal branding
     // - iv_load_policy=3: hide annotations
     // - fs=0: hide fullscreen icon
-    // NOTE: DO NOT use playlist parameter as it triggers YouTube's playlist navigation controls (<| and |>)
-    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&modestbranding=1&iv_load_policy=3&fs=0`;
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1&rel=0&disablekb=1&modestbranding=1&iv_load_policy=3&fs=0`;
 
     return (
         <div className="module5-video-card-container">

@@ -19,8 +19,10 @@ const Pricing = () => {
 
     useEffect(() => {
         updatePageMeta({
-            title: 'Investment & Packages - Apex Brando',
-            description: 'Growth systems, not one-time costs. Explore our investment packages designed around your business goals.',
+            title: 'Investment & Packages | Apex Brando',
+            description: 'Growth systems, not one-time costs. Explore our investment packages designed to scale your brand to 10X revenue.',
+            canonical: 'https://www.apexbrando.com/pricing',
+            keywords: ['marketing packages', 'agency pricing', 'growth investment', 'social media tiers'],
         });
     }, []);
 
