@@ -1,0 +1,233 @@
+/* ============================================
+   FAQ SECTION STYLES
+   ============================================ */
+
+.faq-section {
+    position: relative;
+    width: 100%;
+    background-color: #050404;
+    background-image: 
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.002) 0px, rgba(255, 255, 255, 0.002) 1px, transparent 1px, transparent 80px),
+        radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.03) 0%, rgba(5, 4, 4, 1) 75%);
+    color: #ffffff;
+    overflow: hidden;
+    padding: 140px 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Background Glowing Accents */
+.faq-section__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.faq-section__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.03;
+}
+
+.faq-section__glow--1 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, #FF6B35 0%, transparent 70%);
+    top: 10%;
+    left: -10%;
+}
+
+.faq-section__glow--2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #FF8C42 0%, transparent 70%);
+    bottom: 10%;
+    right: -10%;
+}
+
+/* Container */
+.faq-section__container {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header - Left Aligned */
+.faq-section__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1rem;
+    max-width: 800px;
+    margin-bottom: 4.5rem;
+}
+
+/* Custom badge/pill */
+.faq-section__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+}
+
+.faq-section__badge-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #FF6B35;
+    border-radius: 50%;
+}
+
+.faq-section__badge-text {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Title on two lines on desktop */
+.faq-section__title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
+    margin-top: 1rem;
+}
+
+/* Grid Layout - Two columns */
+.faq-section__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.faq-section__column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* FAQ Item */
+.faq-item {
+    background-color: #0F172A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(255, 107, 53, 0.2);
+}
+
+.faq-item__trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 2rem;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-item__question {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    font-weight: 700;
+    color: #ffffff;
+    padding-right: 1.5rem;
+}
+
+.faq-item__control {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.faq-item__trigger:hover .faq-item__control {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth Accordion Height Transition using modern 0fr -> 1fr grid */
+.faq-item__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item--open .faq-item__content {
+    grid-template-rows: 1fr;
+}
+
+.faq-item__content-inner {
+    overflow: hidden;
+}
+
+.faq-item__answer {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94A3B8;
+    padding: 0 2rem 2rem 2rem;
+    margin: 0;
+}
+
+/* Responsive Tablet layout */
+@media (max-width: 1024px) {
+    .faq-section__grid {
+        gap: 1.5rem;
+    }
+}
+
+/* Responsive Mobile layout */
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 100px 0;
+    }
+    
+    .faq-section__header {
+        margin-bottom: 3.5rem;
+        padding: 0;
+    }
+    
+    .faq-section__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0;
+    }
+    
+    .faq-item__trigger {
+        padding: 1.5rem;
+    }
+    
+    .faq-item__answer {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+}

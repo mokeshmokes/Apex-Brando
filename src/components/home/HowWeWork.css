@@ -1,0 +1,480 @@
+/* ============================================
+   HOW WE WORK TIMELINE SECTION STYLES
+   ============================================ */
+
+.pipeline {
+    position: relative;
+    width: 100%;
+    background-color: #050404;
+    background-image: 
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.002) 0px, rgba(255, 255, 255, 0.002) 1px, transparent 1px, transparent 80px),
+        radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.04) 0%, rgba(5, 4, 4, 1) 75%);
+    color: #ffffff;
+    overflow: hidden;
+    padding: 120px 2rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Background Glowing Spotlights */
+.pipeline__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pipeline__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.04;
+}
+
+.pipeline__glow--1 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, #FF6B35 0%, transparent 70%);
+    top: 20%;
+    left: -15%;
+}
+
+.pipeline__glow--2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #FF8C42 0%, transparent 70%);
+    bottom: 15%;
+    right: -15%;
+}
+
+/* Container */
+.pipeline__container {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+/* Header */
+.pipeline__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.pipeline__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #FF6B35;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.pipeline__title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.pipeline__subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+}
+
+/* Process Timeline Stage Wrapper */
+.pipeline__flow-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 3rem 0;
+}
+
+/* Central Timeline Line BG */
+.pipeline__line-bg {
+    position: absolute;
+    top: 50px;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    z-index: 1;
+}
+
+.pipeline__line-fill {
+    width: 100%;
+    background: linear-gradient(to bottom, #FF6B35, #FF8C42);
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+    transition: height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    height: 0%;
+}
+
+.pipeline__stages {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Alternating Row Layout */
+.pipeline__step-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.pipeline__step-row--left {
+    flex-direction: row;
+}
+
+.pipeline__step-row--right {
+    flex-direction: row-reverse;
+}
+
+/* Spacers for balanced desktop layout */
+.pipeline__spacer {
+    flex: 1;
+}
+
+/* Timeline Node & Connectors in Center */
+.pipeline__timeline-node-container {
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.pipeline__node {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #050404;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pipeline__node--completed {
+    border-color: #FF6B35;
+    background: #FF6B35;
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.4);
+}
+
+.pipeline__node-pulse {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 107, 53, 0.35);
+    opacity: 0;
+    z-index: 3;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.pipeline__node--active .pipeline__node-pulse {
+    animation: node-pulse-anim 2s infinite;
+}
+
+@keyframes node-pulse-anim {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* Branch connector lines */
+.pipeline__branch {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    width: 50px;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+.pipeline__step-row--left .pipeline__branch {
+    right: 0;
+    transform-origin: right center;
+}
+
+.pipeline__step-row--right .pipeline__branch {
+    left: 0;
+    transform-origin: left center;
+}
+
+.pipeline__branch--completed {
+    background: #FF6B35;
+}
+
+/* Service Step Cards */
+.pipeline__card {
+    flex: 1;
+    position: relative;
+    background: rgba(12, 14, 13, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    padding: 2.25rem;
+    backdrop-filter: blur(12px);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+.pipeline__card-inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Huge Translucent background number */
+.pipeline__card-bg-number {
+    position: absolute;
+    bottom: -15px;
+    right: 15px;
+    font-size: 8rem;
+    font-weight: 900;
+    line-height: 1;
+    font-family: system-ui;
+    color: rgba(255, 255, 255, 0.015);
+    user-select: none;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+.pipeline__card--active .pipeline__card-bg-number {
+    color: rgba(255, 107, 53, 0.035);
+}
+
+/* Completed & Active Cards */
+.pipeline__card--active {
+    border-color: rgba(255, 107, 53, 0.15);
+    background: rgba(20, 16, 14, 0.7);
+}
+
+.pipeline__card--active:hover {
+    border-color: rgba(255, 107, 53, 0.35);
+    background: rgba(24, 18, 15, 0.85);
+    transform: translateY(-4px);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 107, 53, 0.05);
+}
+
+/* Final Card (Step 8) Culmination Emphasis */
+.pipeline__card--final {
+    border-color: rgba(255, 107, 53, 0.25);
+    background: radial-gradient(circle at 100% 100%, rgba(255, 107, 53, 0.06) 0%, rgba(12, 14, 13, 0.8) 70%);
+}
+
+.pipeline__card--final.pipeline__card--active {
+    border-color: rgba(255, 107, 53, 0.4);
+    box-shadow: 
+        0 0 35px rgba(255, 107, 53, 0.08),
+        inset 0 0 20px rgba(255, 107, 53, 0.02);
+}
+
+/* Card Header elements */
+.pipeline__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pipeline__card-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.4s ease;
+}
+
+.pipeline__card--active .pipeline__card-icon-box {
+    color: #FF6B35;
+    background: rgba(255, 107, 53, 0.05);
+    border-color: rgba(255, 107, 53, 0.2);
+}
+
+.pipeline__card-small-number {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.3);
+    font-family: monospace;
+}
+
+.pipeline__card--active .pipeline__card-small-number {
+    color: #FF6B35;
+}
+
+/* Card Body text elements */
+.pipeline__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.pipeline__card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    letter-spacing: -0.01em;
+    transition: color 0.4s ease;
+}
+
+.pipeline__card--active .pipeline__card-title {
+    color: #ffffff;
+}
+
+.pipeline__card-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    transition: color 0.4s ease;
+}
+
+.pipeline__card--active .pipeline__card-desc {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Final CTA Section */
+.pipeline__final-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 3rem 0;
+    position: relative;
+    z-index: 10;
+}
+
+.pipeline__final-text {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.pipeline__final-btn {
+    padding: 1rem 3rem !important;
+    text-decoration: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN Breakpoints
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .pipeline {
+        padding: 100px 2rem;
+    }
+
+    .pipeline__stages {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 968px) {
+    /* Tablet layout: maintains 2 columns but narrows nodes and spacing */
+    .pipeline__line-bg {
+        left: 50%;
+    }
+
+    .pipeline__timeline-node-container {
+        width: 80px;
+    }
+
+    .pipeline__branch {
+        width: 40px;
+    }
+
+    .pipeline__card {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Mobile layout: single column timeline on the left */
+    .pipeline {
+        padding: 80px 1rem;
+    }
+
+    .pipeline__line-bg {
+        left: 20px; /* Aligned left */
+        transform: none;
+    }
+
+    .pipeline__stages {
+        gap: 2.25rem;
+    }
+
+    .pipeline__step-row {
+        flex-direction: row !important; /* Left aligned column style */
+    }
+
+    .pipeline__spacer {
+        display: none; /* No empty spacer column */
+    }
+
+    .pipeline__timeline-node-container {
+        width: 40px;
+        justify-content: flex-start;
+    }
+
+    .pipeline__node {
+        width: 16px;
+        height: 16px;
+    }
+
+    .pipeline__branch {
+        left: 8px !important;
+        right: auto !important;
+        width: 32px;
+    }
+
+    .pipeline__card {
+        flex: 1;
+        margin-left: 10px;
+        padding: 1.5rem;
+    }
+
+    .pipeline__card-bg-number {
+        font-size: 6rem;
+    }
+}

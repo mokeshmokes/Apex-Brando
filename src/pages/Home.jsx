@@ -1,22 +1,28 @@
 import PageTransition from '../components/common/PageTransition';
 import Hero from '../components/home/Hero';
-import ProblemSection from '../components/home/ProblemSection';
-import BlueprintSection from '../components/home/BlueprintSection';
-import GrowthStrategy from '../components/home/GrowthStrategy';
-import ServicesPreview from '../components/home/ServicesPreview';
-import WhyApexBrando from '../components/home/WhyApexBrando';
-import FinalCTA from '../components/home/FinalCTA';
+import About from '../components/about/About';
+import Problem from '../components/problem/Problem';
+import OurExpertise from '../components/home/OurExpertise';
+import HowWeWork from '../components/home/HowWeWork';
+import ResultsSection from '../components/home/ResultsSection';
+import TestimonialsSection from '../components/home/TestimonialsSection';
+import BlogSection from '../components/home/BlogSection';
+import ContactSection from '../components/home/ContactSection';
+import FAQSection from '../components/home/FAQSection';
 
 const Home = () => {
     return (
         <PageTransition>
             <Hero />
-            <ProblemSection />
-            <BlueprintSection />
-            <GrowthStrategy />
-            <ServicesPreview />
-            <WhyApexBrando />
-            <FinalCTA />
+            <ResultsSection />
+            <About />
+            <Problem />
+            <OurExpertise />
+            <HowWeWork />
+            <TestimonialsSection />
+            <BlogSection />
+            <FAQSection />
+            <ContactSection />
         </PageTransition>
     );
 };

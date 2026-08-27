@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { FaInstagram, FaFacebook, FaLinkedin, FaTwitter, FaYoutube } from 'react-icons/fa';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import { resolveLinkUrl, isInternalLink } from '../../utils/linkResolver';
 import { getAllServices } from '../../data/services';
@@ -10,23 +11,23 @@ const Footer = () => {
     const settings = useSiteSettings();
     const services = getAllServices();
 
-    // Social media icon mapping (generic placeholder icons)
+    // Social media icon mapping
     const SocialIcon = ({ platform }) => {
-        return (
-            <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 8v8M8 12h8" />
-            </svg>
-        );
+        const lowerPlatform = platform ? platform.toLowerCase() : '';
+        switch (lowerPlatform) {
+            case 'instagram':
+                return <FaInstagram size={20} />;
+            case 'facebook':
+                return <FaFacebook size={20} />;
+            case 'linkedin':
+                return <FaLinkedin size={20} />;
+            case 'twitter':
+                return <FaTwitter size={20} />;
+            case 'youtube':
+                return <FaYoutube size={20} />;
+            default:
+                return null;
+        }
     };
 
     return (
@@ -148,7 +149,14 @@ const Footer = () => {
                                     {settings.address && (
                                         <li className="footer__contact-item">
                                             <MapPin size={18} />
-                                            <span className="footer__text">{settings.address}</span>
+                                            <a 
+                                                href={`https://maps.google.com/?q=${encodeURIComponent(settings.address)}`} 
+                                                className="footer__link" 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                            >
+                                                {settings.address}
+                                            </a>
                                         </li>
                                     )}
                                 </ul>
@@ -171,7 +179,7 @@ const Footer = () => {
                 <div className="container">
                     <div className="footer__bottom-content">
                         <p className="footer__copyright">
-                            © {currentYear} {settings.siteName}. {settings.copyrightText}
+                            © {currentYear} {settings.siteName}. All rights reserved.
                         </p>
                     </div>
                 </div>
